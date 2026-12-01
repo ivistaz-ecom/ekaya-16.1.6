@@ -263,6 +263,42 @@ function Content() {
           to fill the form for the project brochure
         </div>
 
+        <div className="text-center poppins-light border border-e-green max-w-3xl mx-auto p-6 mb-12 text-black">
+          <p className="lg:text-[22px] text-[18px] leading-snug">
+            4 BHK + staff quarter - one residence per floor
+          </p>
+          <p className="lg:text-[20px] text-[18px] mt-2">Dona Paula, Goa</p>
+          <p className="lg:text-[20px] text-[18px] poppins-medium mt-4">
+            3 residences available - from Rs 8.75 Cr
+          </p>
+          <p className="text-[16px] mt-2">
+            All-inclusive. Stamp duty and registration extra.
+          </p>
+          <p className="text-[16px] mt-4">
+            Payment plan: 60% upfront, 15% after 3 months, 15% after 3 more
+            months, 10% at completion.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <a
+              href="tel:+918217479108"
+              className="inline-flex items-center bg-[#5CA2B0] hover:bg-[#1d1d1d] text-white py-3 px-6 tracking-wide transition-colors"
+            >
+              Call +91 82174 79108
+            </a>
+            <a
+              href="https://wa.me/918217479108"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center border border-[#5CA2B0] text-[#5CA2B0] hover:bg-[#5CA2B0] hover:text-white py-3 px-6 tracking-wide transition-colors"
+            >
+              WhatsApp us
+            </a>
+          </div>
+          <p className="text-[16px] mt-6">
+            Ekaya Spaces - building in Bangalore and Goa since 2014.
+          </p>
+        </div>
+
         <div className="mt-4 mb-8">
           <div className="text-center pb-8">
             <h4 className="lg:text-4xl text-2xl text-black poppins-light">
