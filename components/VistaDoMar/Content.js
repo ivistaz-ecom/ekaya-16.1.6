@@ -330,10 +330,7 @@ function Content() {
             <div>
               <p className="poppins-medium text-[18px]">LIVING / DINING</p>
               <ul className="poppins-light text-[18px] list-image-[url(/right-icon.svg)] pb-1">
-                <li>
-                  Vitrified tiles : Creanza tiles.1600mm x 1600mm in the land
-                  owners share and 800mm x 1600mm in the other apartments.
-                </li>
+                <li>Vitrified tiles: Creanza tiles, 800 x 1600 mm.</li>
                 <li>Premium emulsion paint for ceiling and walls.</li>
               </ul>
               <p className="poppins-medium text-[18px]">MASTER BEDROOM</p>

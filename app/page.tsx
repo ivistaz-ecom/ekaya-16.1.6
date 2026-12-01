@@ -6,30 +6,19 @@ import Clients from "../components/HomePage/Clients";
 import WhyEkaya from "../components/HomePage/WhyEkaya";
 import Insights from "../components/HomePage/Insights";
 import Contact from "../components/HomePage/Contact";
-import type { Metadata } from 'next';
+import { pageMetadata } from '../lib/pageMeta';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title:
     'Luxury apartments for sale in Bangalore | Best holiday home in Goa | Ekaya Spaces',
   description:
     'Explore exquisite premium luxury apartments for sale in Goa and Bangalore. Find your dream home in these prime locations with top-notch amenities',
-  alternates: { canonical: 'https://ekaya-spaces.com/' },
-  openGraph: {
-    type: 'website',
-    url: 'https://ekaya-spaces.com/',
-    title:
-      'Luxury apartments for sale in Bangalore | Best holiday home in Goa | Ekaya Spaces',
-    description:
-      'Explore exquisite premium luxury apartments for sale in Goa and Bangalore. Find your dream home in these prime locations with top-notch amenities',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title:
-      'Luxury apartments for sale in Bangalore | Best holiday home in Goa | Ekaya Spaces',
-    description:
-      'Explore exquisite premium luxury apartments for sale in Goa and Bangalore. Find your dream home in these prime locations with top-notch amenities',
-  },
-};
+  path: '/',
+  image: '/home/Banner1.jpg',
+  imageAlt: 'Ekaya Spaces luxury residences',
+  imageWidth: 1920,
+  imageHeight: 1080,
+});
 
 export default function Home() {
   return (

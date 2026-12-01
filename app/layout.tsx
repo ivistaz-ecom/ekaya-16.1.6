@@ -14,6 +14,22 @@ const poppins = Poppins({
 
 export const metadata = {
   metadataBase: new URL('https://ekaya-spaces.com'),
+  openGraph: {
+    type: 'website',
+    siteName: 'Ekaya Spaces',
+    images: [
+      {
+        url: 'https://ekaya-spaces.com/home/Banner1.jpg',
+        width: 1920,
+        height: 1080,
+        alt: 'Ekaya Spaces',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['https://ekaya-spaces.com/home/Banner1.jpg'],
+  },
   robots: {
     index: true,
     follow: true,

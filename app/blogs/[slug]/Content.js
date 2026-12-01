@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from "react";
 import configData from "../../../config.json";
 import Seo from "../../../components/common/Seo";
+import { blogShareImage, shareImage } from "../../../lib/pageMeta";
 
 function Content({ slug }) {
   const [Page, setData] = useState();
   const [pageTitle, setPageTitle] = useState();
   const [pageDescription, setPageDescription] = useState();
+  const [metaImage, setMetaImage] = useState("");
   const [error, setError] = useState(false);
 
   const fetchPost = async () => {
@@ -22,6 +24,7 @@ function Content({ slug }) {
         setData(postData[0].content.rendered);
         setPageTitle(postData[0].acf.meta_title);
         setPageDescription(postData[0].acf.meta_description);
+        setMetaImage(shareImage(blogShareImage(postData[0])));
       }
     } catch (error) {
       console.error("Error fetching post:", error);
@@ -110,7 +113,7 @@ function Content({ slug }) {
       <Seo
         pageTitle={pageTitle}
         pageDescription={pageDescription}
-        MetaImage=""
+        MetaImage={metaImage}
         url={`${configData.WEBSITE_URL}blogs/${slug}`}
       />
       {error ? (
