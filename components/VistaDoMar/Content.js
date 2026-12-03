@@ -32,7 +32,7 @@ function Content() {
 
   const NextArrow = ({ onClick }) => (
     <div
-      className="in-arrow w-12 h-12 flex items-center justify-center lg:-bottom-[10%] -bottom-[15%] next-arrow"
+      className="in-arrow w-12 h-12 flex items-center justify-center next-arrow"
       onClick={onClick}
     >
       <svg
@@ -83,7 +83,7 @@ function Content() {
 
   const PrevArrow = ({ onClick }) => (
     <div
-      className="in-arrow w-12 h-12 flex items-center justify-center lg:-bottom-[10%] -bottom-[15%] prev-arrow"
+      className="in-arrow w-12 h-12 flex items-center justify-center prev-arrow"
       onClick={onClick}
     >
       <svg
@@ -278,12 +278,8 @@ function Content() {
               className="z-10"
             >
               {CONSTRUCTION_STATUS_SLIDES.map(({ src, alt }) => (
-                <div className="px-2" key={src}>
-                  <img
-                    src={src}
-                    alt={alt}
-                    className="h-[420px] w-full object-cover object-center sm:h-[480px] lg:h-[540px]"
-                  />
+                <div className="p-2" key={src}>
+                  <img src={src} className="w-full h-auto" alt={alt} />
                 </div>
               ))}
             </Slider>

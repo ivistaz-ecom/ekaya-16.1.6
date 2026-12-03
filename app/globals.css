@@ -206,21 +206,21 @@ body {
   height: 100%;
 }
 
-/* Vista do Mar slider: center both arrows like the design screenshot */
+/* Vista do Mar slider: keep both arrows centered under the photos */
 .vista-do-mar-slider .in-arrow {
-  top: auto;
-  bottom: -32px;
+  top: calc(100% + 16px);
+  bottom: auto;
   left: 50%;
   right: auto;
-  transform: translateY(0);
+  transform: none;
 }
 
 .vista-do-mar-slider .prev-arrow {
-  transform: translateX(calc(-100% - 10px));
+  transform: translateX(calc(-100% - 8px));
 }
 
 .vista-do-mar-slider .next-arrow {
-  transform: translateX(10px);
+  transform: translateX(8px);
 }
 
 .team-highlights-slider {
