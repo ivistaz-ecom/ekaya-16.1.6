@@ -364,6 +364,102 @@ body {
   text-overflow: ellipsis;
 }
 
+@keyframes ekaya-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ekaya-marquee {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.62),
+    rgba(18, 18, 18, 0.46)
+  );
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.ekaya-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ekaya-marquee 80s linear infinite;
+}
+
+.ekaya-marquee:hover .ekaya-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ekaya-icon-tilt {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(-14deg);
+  }
+  78% {
+    transform: rotate(12deg);
+  }
+  86% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes ekaya-icon-pop {
+  0%,
+  62%,
+  100% {
+    transform: scale(1);
+  }
+  74% {
+    transform: scale(1.14);
+  }
+}
+
+.ekaya-float-call .ekaya-float-face {
+  background: #5ca2b0;
+}
+
+.ekaya-float-call svg {
+  transform-origin: center;
+  animation: ekaya-icon-tilt 4.8s ease-in-out infinite;
+}
+
+.ekaya-float-whatsapp svg {
+  transform-origin: center;
+  animation: ekaya-icon-pop 4.8s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.ekaya-float-whatsapp .ekaya-float-face {
+  background: #25d366;
+}
+
+.ekaya-float-face {
+  position: relative;
+  z-index: 1;
+}
+
+.ekaya-float-btn:hover svg {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ekaya-marquee-track,
+  .ekaya-float-call svg,
+  .ekaya-float-whatsapp svg {
+    animation: none;
+  }
+}
+
 .post-content-title {
   min-height: 3rem; /* Adjust this based on your design */
   display: -webkit-box;

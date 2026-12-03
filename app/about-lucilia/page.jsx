@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Banner from "../../components/Lucilia/Banner";
 import Content from "../../components/Lucilia/Content";
+import BuyerMarquee from "../../components/VistaDoMar/BuyerMarquee";
 import Seo from "../../components/common/Seo";
 import { pageMetadata, shareImage } from "../../lib/pageMeta";
 
@@ -32,6 +33,13 @@ const Page = () => {
       />
       <Suspense fallback={<div></div>}>
         <Banner />
+        <BuyerMarquee
+          parts={[
+            "2 towers, 5 floors each, and a single home on every floor.",
+            "Residences available - from Rs 5.5 Cr.",
+            "All-inclusive. Stamp duty and registration extra.",
+          ]}
+        />
       </Suspense>
       <Suspense fallback={<div></div>}>
         <Content />

@@ -20,11 +20,10 @@ const VISTA_STORY_SLIDES = [
 
 /** Place files in public/VistaDoMar/construction_status/ — slide1.webp … slide5.webp */
 const CONSTRUCTION_STATUS_SLIDES = [
-  { src: "/VistaDoMar/construction_status/slide1.jpeg", alt: "Vista Do Mar construction status — May 2026, slide 1 of 5" },
-  { src: "/VistaDoMar/construction_status/slide2.jpeg", alt: "Vista Do Mar construction status — May 2026, slide 2 of 5" },
-  { src: "/VistaDoMar/construction_status/slide3.jpeg", alt: "Vista Do Mar construction status — May 2026, slide 3 of 5" },
-  { src: "/VistaDoMar/construction_status/slide4.jpeg", alt: "Vista Do Mar construction status — May 2026, slide 4 of 5" },
-  { src: "/VistaDoMar/construction_status/slide5.jpeg", alt: "Vista Do Mar construction status — May 2026, slide 5 of 5" },
+  { src: "/VistaDoMar/construction_status/vista-building-img-1.png", alt: "Vista Do Mar construction status — May 2026, slide 1 of 4" },
+  { src: "/VistaDoMar/construction_status/vista-building-img-2.png", alt: "Vista Do Mar construction status — May 2026, slide 2 of 4" },
+  { src: "/VistaDoMar/construction_status/vista-building-img-3.png", alt: "Vista Do Mar construction status — May 2026, slide 3 of 4" },
+  { src: "/VistaDoMar/construction_status/vista-building-img-4.png", alt: "Vista Do Mar construction status — May 2026, slide 4 of 4" },
 ]
 
 function Content() {
@@ -263,60 +262,28 @@ function Content() {
           to fill the form for the project brochure
         </div>
 
-        <div className="text-center poppins-light border border-e-green max-w-3xl mx-auto p-6 mb-12 text-black">
-          <p className="lg:text-[22px] text-[18px] leading-snug">
-            4 BHK + staff quarter - one residence per floor
-          </p>
-          <p className="lg:text-[20px] text-[18px] mt-2">Dona Paula, Goa</p>
-          <p className="lg:text-[20px] text-[18px] poppins-medium mt-4">
-            3 residences available - from Rs 8.75 Cr
-          </p>
-          <p className="text-[16px] mt-2">
-            All-inclusive. Stamp duty and registration extra.
-          </p>
-          <p className="text-[16px] mt-4">
-            Payment plan: 60% upfront, 15% after 3 months, 15% after 3 more
-            months, 10% at completion.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-            <a
-              href="tel:+918217479108"
-              className="inline-flex items-center bg-[#5CA2B0] hover:bg-[#1d1d1d] text-white py-3 px-6 tracking-wide transition-colors"
-            >
-              Call +91 82174 79108
-            </a>
-            <a
-              href="https://wa.me/918217479108"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center border border-[#5CA2B0] text-[#5CA2B0] hover:bg-[#5CA2B0] hover:text-white py-3 px-6 tracking-wide transition-colors"
-            >
-              WhatsApp us
-            </a>
-          </div>
-          <p className="text-[16px] mt-6">
-            Ekaya Spaces - building in Bangalore and Goa since 2014.
-          </p>
-        </div>
-
         <div className="mt-4 mb-8">
           <div className="text-center pb-8">
             <h4 className="lg:text-4xl text-2xl text-black poppins-light">
               Construction Status
             </h4>
             <p className="lg:text-xl text-base text-black poppins-light mt-2">
-              (as of May 2026)
+              (as of December 2026)
             </p>
           </div>
-          <div className="vista-do-mar-slider relative">
+          <div className="vista-do-mar-slider relative pb-16">
             <Slider
               ref={constructionSliderRef}
               {...constructionSettings}
               className="z-10"
             >
               {CONSTRUCTION_STATUS_SLIDES.map(({ src, alt }) => (
-                <div className="p-2" key={src}>
-                  <img src={src} className="w-full h-auto" alt={alt} />
+                <div className="px-2" key={src}>
+                  <img
+                    src={src}
+                    alt={alt}
+                    className="h-[420px] w-full object-cover object-center sm:h-[480px] lg:h-[540px]"
+                  />
                 </div>
               ))}
             </Slider>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
+import FloatingContact from './FloatingContact';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {children}
       <SpeedInsights />
       <Footer />
+      <FloatingContact />
     </div>
   );
 }

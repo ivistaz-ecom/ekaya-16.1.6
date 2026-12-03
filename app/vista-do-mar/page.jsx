@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react'
 import Banner from '../../components/VistaDoMar/Banner'
+import BuyerMarquee from '../../components/VistaDoMar/BuyerMarquee'
 import Content from '../../components/VistaDoMar/Content'
 import { pageMetadata } from '../../lib/pageMeta'
 
@@ -23,6 +24,7 @@ const Page = () => {
     <>
       <Suspense fallback={<div></div>}>
         <Banner />
+        <BuyerMarquee />
         <Content />
       </Suspense>
     </>
