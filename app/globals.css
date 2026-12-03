@@ -207,9 +207,13 @@ body {
 }
 
 /* Vista do Mar slider: keep both arrows centered under the photos */
+.vista-do-mar-slider .slick-slider {
+  padding-bottom: 72px;
+}
+
 .vista-do-mar-slider .in-arrow {
-  top: calc(100% + 16px);
-  bottom: auto;
+  top: auto;
+  bottom: 12px;
   left: 50%;
   right: auto;
   transform: none;

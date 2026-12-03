@@ -271,7 +271,7 @@ function Content() {
               (as of December 2026)
             </p>
           </div>
-          <div className="vista-do-mar-slider relative pb-16">
+          <div className="vista-do-mar-slider relative">
             <Slider
               ref={constructionSliderRef}
               {...constructionSettings}

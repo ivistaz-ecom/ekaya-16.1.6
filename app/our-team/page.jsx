@@ -3,6 +3,7 @@ import Banner from "../../components/OurTeam/Banner";
 import Content from "../../components/OurTeam/Content";
 import Seo from "../../components/common/Seo";
 import { pageMetadata, shareImage } from "../../lib/pageMeta";
+import { jsonLd, teamSchema } from "../../lib/schema";
 
 const pageTitle =
   "Ekaya Spaces: Leading Real Estate Development and Design Experts";
@@ -29,6 +30,10 @@ function AboutUs() {
         pageDescription={pageDescription}
         MetaImage={MetaImage}
         url={url}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(teamSchema) }}
       />
       <Banner />
       <Content />

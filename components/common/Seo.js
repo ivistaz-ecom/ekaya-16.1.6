@@ -2,103 +2,6 @@
 
 import { useEffect } from 'react';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://ekaya-spaces.com/#organization',
-      name: 'Ekaya Spaces',
-      url: 'https://ekaya-spaces.com/',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://ekaya-spaces.com/logo.png',
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+91-80-4951-7389',
-        contactType: 'customer support',
-        areaServed: 'IN',
-      },
-      sameAs: [
-        'https://www.linkedin.com/company/ekaya-spaces/',
-        'https://www.instagram.com/ekaya_spaces/',
-        'https://www.facebook.com/EkayaSpaces/',
-      ],
-    },
-    {
-      '@type': 'RealEstateDeveloper',
-      '@id': 'https://ekaya-spaces.com/#realestatebusiness',
-      name: 'Ekaya Spaces LLP',
-      url: 'https://ekaya-spaces.com/',
-      image: 'https://ekaya-spaces.com/logo.png',
-      description:
-        'Ekaya Spaces LLP is a Bangalore-based real estate developer specializing in modern residential and commercial spaces with a focus on design, sustainability, and functionality.',
-      areaServed: {
-        '@type': 'City',
-        name: 'Bangalore',
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bangalore',
-        addressRegion: 'Karnataka',
-        addressCountry: 'IN',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: '12.9716',
-        longitude: '77.5946',
-      },
-      foundingLocation: {
-        '@type': 'Place',
-        name: 'Bangalore, India',
-      },
-      makesOffer: {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Real Estate Development',
-          serviceType: 'Residential and Commercial Projects',
-        },
-      },
-      parentOrganization: {
-        '@id': 'https://ekaya-spaces.com/#organization',
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://ekaya-spaces.com/#website',
-      url: 'https://ekaya-spaces.com/',
-      name: 'Ekaya Spaces Official Website',
-      inLanguage: 'en-IN',
-      publisher: {
-        '@id': 'https://ekaya-spaces.com/#organization',
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: 'https://ekaya-spaces.com/?s={search_term_string}',
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': 'https://ekaya-spaces.com/#homepage',
-      url: 'https://ekaya-spaces.com/',
-      name: 'Ekaya Spaces - Real Estate Developer in Bangalore',
-      isPartOf: {
-        '@id': 'https://ekaya-spaces.com/#website',
-      },
-      about: {
-        '@id': 'https://ekaya-spaces.com/#realestatebusiness',
-      },
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: 'https://ekaya-spaces.com/logo.png',
-      },
-    },
-  ],
-};
-
 function upsertMeta(selector, attrs) {
   const head = document.head;
   if (!head) return;
@@ -120,19 +23,6 @@ function upsertLink(selector, attrs) {
     if (v === undefined || v === null || v === '') return;
     el.setAttribute(k, String(v));
   });
-  if (!existing) head.appendChild(el);
-}
-
-function upsertJsonLd(id, json) {
-  const head = document.head;
-  if (!head) return;
-  const safeId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id;
-  const selector = `script#${safeId}`;
-  const existing = head.querySelector(selector);
-  const el = existing ?? document.createElement('script');
-  el.id = id;
-  el.type = 'application/ld+json';
-  el.text = JSON.stringify(json);
   if (!existing) head.appendChild(el);
 }
 
@@ -204,8 +94,6 @@ const Seo = ({ pageTitle, pageDescription, MetaImage, url }) => {
       content: pageDescription,
     });
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: MetaImage });
-
-    upsertJsonLd('ekaya-structured-data', structuredData);
   }, [pageTitle, pageDescription, MetaImage, url]);
 
   return null;
