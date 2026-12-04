@@ -4,7 +4,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import Map from "../../utils/Map";
-import Link from "next/link";
 
 const FloorPlan = [
   {
@@ -71,7 +70,7 @@ function Content() {
                 transform="translate(8.913 0) rotate(45)"
                 fill="none"
                 stroke="#fff"
-                stroke-width="2"
+                strokeWidth="2"
               />
             </g>
           </g>
@@ -111,7 +110,7 @@ function Content() {
               transform="translate(17.776 8.913) rotate(135)"
               fill="none"
               stroke="#fff"
-              stroke-width="2"
+              strokeWidth="2"
             />
           </g>
         </g>
@@ -132,6 +131,11 @@ function Content() {
 
   return (
     <div>
+      <div className="mt-10 lg:mt-12 flex justify-center px-5">
+        <div className="text-[28px] poppins-light border border-e-green lg:w-[290px] w-full p-2 text-center">
+          SOLD OUT
+        </div>
+      </div>
       <div className="mt-10 lg:mt-[100px] lg:w-[80%] mx-auto lg:p-0 p-5">
         <h4 className="lg:text-4xl sm:text-4xl text-2xl text-black poppins-light pb-6">
           Tranquil Living in
@@ -174,45 +178,6 @@ function Content() {
             <img src="/takshavi/gallery-3.webp" className="" alt="ekaya-spaces" />
           </div>
         </Slider>
-        <div className="text-[18px] poppins-light border border-e-green lg:w-[490px] p-6 my-12">
-          <Link
-            href="#contact-takshavi"
-            class="text-black dark:text-black underline hover:underline"
-          >
-            Click here
-          </Link>{" "}
-          to fill the form for the project brochure
-        </div>
-        <p className="poppins-light text-[18px] text-start pb-5">
-          In a practical gesture, Takshavi ensures convenience for its residents
-          by providing two dedicated parking spots per apartment, alleviating
-          the common urban concern of parking scarcity. Additionally, the
-          project incorporates essential features such as 100% generator backup
-          and rainwater harvesting systems, prioritizing uninterrupted living
-          and environmental consciousness without ostentation.
-        </p>
-        <p className="poppins-light text-[18px] text-start pb-5">
-          Takshavi’s architectural design embodies a harmonious blend of
-          contemporary elegance and sustainable principles. Through thoughtful
-          planning, each apartment maximizes space and natural light, creating a
-          welcoming ambiance conducive to relaxation and rejuvenation.
-        </p>
-        <p className="poppins-light text-[18px] text-start pb-5">
-          With just seven 3-bedroom apartments, Takshavi offers a sense of
-          exclusivity and intimacy, allowing residents to enjoy a peaceful
-          retreat from the bustling city life. Whether unwinding in the comfort
-          of their homes or exploring the nearby amenities, residents are
-          invited to experience a lifestyle that seamlessly integrates modern
-          comforts with understated luxury.
-        </p>
-        <p className="poppins-light text-[18px] text-start pb-5">
-          In summary, Takshavi by Ekaya Spaces presents a modest yet refined
-          living experience in Frazer Town’s Spencer Road. With its limited
-          collection of 3-bedroom apartments, practical amenities, and
-          commitment to sustainability, Takshavi invites residents to embrace a
-          tranquil urban lifestyle without extravagance. Welcome to the essence
-          of serene living at Takshavi by Ekaya Spaces.
-        </p>
       </div>
       <div className="bg-[#D5F0F0] py-12">
         <div className="w-[80%] mx-auto">

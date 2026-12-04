@@ -7,7 +7,6 @@
 export const CONTACT_SECTION_ID_BY_PATH = {
   "/": "contactpage",
   "/contact-us": "contact-us",
-  "/takshavi": "contact-takshavi",
   "/about-dona-paula": "contact-dona-paula",
   "/about-embrace": "contact-embrace",
   "/about-ellen": "contact-ellen",

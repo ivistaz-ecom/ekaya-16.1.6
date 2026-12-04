@@ -2,7 +2,6 @@ import React, { Suspense } from "react";
 import Banner from "../../components/Takshavi/Banner";
 import Content from "../../components/Takshavi/Content";
 import Seo from "../../components/common/Seo";
-import Contact from "@/components/HomePage/Contact";
 import LocationHighlights from "@/components/Takshavi/LocationHighlights";
 import { pageMetadata, shareImage } from "../../lib/pageMeta";
 
@@ -36,7 +35,6 @@ const Page = () => {
         <Banner />
         <Content />
         <LocationHighlights />
-        <Contact />
       </Suspense>
     </>
   );

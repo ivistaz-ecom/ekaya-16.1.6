@@ -14,17 +14,28 @@ const ReCAPTCHA = dynamic(() => import("react-google-recaptcha"), {
   ssr: false,
 });
 
+const Locations = [
+  { name: "Vista Do Mar" },
+  { name: "Lucilia" },
+];
+
+function projectForPage(pathname, projectFromUrl) {
+  if (projectFromUrl) {
+    const fromUrl = Locations.find(
+      (loc) => loc.name.toLowerCase() === String(projectFromUrl).toLowerCase()
+    );
+    if (fromUrl) return fromUrl.name;
+  }
+  const match = Locations.find((loc) =>
+    String(pathname || "")
+      .toLowerCase()
+      .includes(loc.name.toLowerCase().replace(/\s/g, "-"))
+  );
+  return match?.name ?? Locations[0].name;
+}
+
 function Contact({ sectionId: sectionIdProp } = {}) {
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-  const Locations = [
-    { name: "Embrace" },
-    { name: "Ellen" },
-    { name: "Takshavi" },
-    { name: "Dona Paula" },
-    { name: "Vista Do Mar" },
-    { name: "Moira" },
-    { name: "Lucilia" },
-  ];
 
   const [errors, setErrors] = useState({});
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
@@ -35,19 +46,18 @@ function Contact({ sectionId: sectionIdProp } = {}) {
   const [loadRecaptcha, setLoadRecaptcha] = useState(false);
   const recaptchaRef = useRef(null);
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
     email: "",
     phone: "",
-    project_select: "",
+    project_select: projectForPage(pathname, searchParams.get("project")),
     location: "",
     agree: "",
   });
   const [thankYouOpen, setThankYouOpen] = useState(false);
-
-  const pathname = usePathname();
   const sectionId = sectionIdProp ?? getContactSectionId(pathname);
 
   const nameRegex = /^[a-zA-Z\s\-']+$/;
@@ -140,28 +150,13 @@ function Contact({ sectionId: sectionIdProp } = {}) {
   }, []);
 
   useEffect(() => {
-    const projectFromUrl = searchParams.get("project");
-    if (projectFromUrl) {
-      setFormData((prev) => ({
-        ...prev,
-        project_select: projectFromUrl,
-      }));
-    }
-  }, []);
-
-  useEffect(() => {
-    const match = Locations.find((loc) =>
-      pathname
-        .toLowerCase()
-        .includes(loc.name.toLowerCase().replace(/\s/g, "-"))
+    const nextProject = projectForPage(pathname, searchParams.get("project"));
+    setFormData((prev) =>
+      prev.project_select === nextProject
+        ? prev
+        : { ...prev, project_select: nextProject }
     );
-    if (match) {
-      setFormData((prev) => ({
-        ...prev,
-        project_select: match.name,
-      }));
-    }
-  }, [pathname]);
+  }, [pathname, searchParams]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -280,7 +275,7 @@ function Contact({ sectionId: sectionIdProp } = {}) {
           last_name: "",
           email: "",
           phone: "",
-          project_select: "",
+          project_select: projectForPage(pathname, searchParams.get("project")),
           location: "",
           agree: "",
         });
@@ -463,7 +458,6 @@ function Contact({ sectionId: sectionIdProp } = {}) {
                 onChange={handleInput}
                 className="block py-2.5 px-0 w-full text-xl font-light text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-black peer"
               >
-                <option value=""></option>
                 {Locations.map((item, index) => (
                   <option key={index} value={item.name}>
                     {item.name}
