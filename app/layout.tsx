@@ -21,6 +21,8 @@ export const metadata = {
     images: [
       {
         url: 'https://ekaya-spaces.com/home/Banner1.jpg',
+        secureUrl: 'https://ekaya-spaces.com/home/Banner1.jpg',
+        type: 'image/jpeg',
         width: 1920,
         height: 1080,
         alt: 'Ekaya Spaces',

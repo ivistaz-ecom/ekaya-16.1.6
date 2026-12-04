@@ -26,6 +26,15 @@ function upsertLink(selector, attrs) {
   if (!existing) head.appendChild(el);
 }
 
+function imageMimeType(url = '') {
+  const path = String(url).split('?')[0].toLowerCase();
+  if (path.endsWith('.png')) return 'image/png';
+  if (path.endsWith('.jpg') || path.endsWith('.jpeg')) return 'image/jpeg';
+  if (path.endsWith('.gif')) return 'image/gif';
+  if (path.endsWith('.webp')) return 'image/webp';
+  return '';
+}
+
 const Seo = ({ pageTitle, pageDescription, MetaImage, url }) => {
   useEffect(() => {
     if (pageTitle) document.title = pageTitle;
@@ -83,6 +92,14 @@ const Seo = ({ pageTitle, pageDescription, MetaImage, url }) => {
       content: pageDescription,
     });
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: MetaImage });
+    upsertMeta('meta[property="og:image:secure_url"]', {
+      property: 'og:image:secure_url',
+      content: String(MetaImage || '').startsWith('https://') ? MetaImage : '',
+    });
+    upsertMeta('meta[property="og:image:type"]', {
+      property: 'og:image:type',
+      content: imageMimeType(MetaImage),
+    });
 
     upsertMeta('meta[name="twitter:card"]', {
       name: 'twitter:card',
