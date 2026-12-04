@@ -44,6 +44,15 @@ function Content() {
       <div className="">
         <Carousel />
       </div>
+      <div className="text-[18px] poppins-light border border-e-green lg:w-[490px] p-6 my-6 mx-auto text-center">
+        <a
+          href="#contact-lucilia"
+          className="text-black underline hover:underline"
+        >
+          Click here
+        </a>{" "}
+        to fill the form for the project brochure
+      </div>
 
       <div className="h-[700px] lg:relative mx-auto py-12 z-10">
                 <Image

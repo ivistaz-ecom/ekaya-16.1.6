@@ -6,8 +6,11 @@ import Link from "next/link";
 import { IoIosArrowForward } from "react-icons/io";
 import { LuArrowRight } from "react-icons/lu";
 
+const POSTS_PER_PAGE = 6;
+
 function Insights() {
   const [Blogs, setData] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
   const getPlainTitle = (title = "") =>
     title.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
 
@@ -24,16 +27,25 @@ function Insights() {
 
   const fetchPost = async () => {
     try {
-      const postResponse = await fetch(
-        `${configData.SERVER_URL}posts?_embed&categories[]=2&&production[]=${configData.SERVER}&status[]=publish&per_page=10`
-      );
-      const postData = await postResponse.json();
-
-      if (postResponse.ok) {
-        setData(postData);
-      } else {
-        console.error(`Failed to fetch post. Status: ${postResponse.status}`);
+      const base = `${configData.SERVER_URL}posts?_embed&categories[]=2&production[]=${configData.SERVER}&status[]=publish&per_page=100`;
+      const firstResponse = await fetch(`${base}&page=1`);
+      if (!firstResponse.ok) {
+        console.error(`Failed to fetch post. Status: ${firstResponse.status}`);
+        return;
       }
+      const totalPages = Number(firstResponse.headers.get("X-WP-TotalPages")) || 1;
+      const firstPage = await firstResponse.json();
+      const laterPages = await Promise.all(
+        Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) =>
+          fetch(`${base}&page=${index + 2}`).then((response) =>
+            response.ok ? response.json() : []
+          )
+        )
+      );
+      setData([
+        ...(Array.isArray(firstPage) ? firstPage : []),
+        ...laterPages.flat(),
+      ]);
     } catch (error) {
       console.error("Error fetching post:", error);
     }
@@ -54,7 +66,7 @@ function Insights() {
       </div>
       <div className="mx-auto mt-10 justify-center container px-4 lg:px-0 z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Blogs.map((items, index) => {
+          {Blogs.slice(0, visibleCount).map((items, index) => {
             // Safely get featured media image URL
             const featuredImageUrl = items["_embedded"]?.["wp:featuredmedia"]?.[0]?.["source_url"] || "/blogs/banner.webp";
             
@@ -108,6 +120,19 @@ function Insights() {
             );
           })}
         </div>
+        {visibleCount < Blogs.length ? (
+          <div className="flex justify-center mt-10 mb-6">
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleCount((count) => count + POSTS_PER_PAGE)
+              }
+              className="poppins-regular text-base text-e-green bg-white border border-e-green rounded-full px-8 py-2 hover:bg-e-green hover:text-white transition-all duration-300"
+            >
+              Load more
+            </button>
+          </div>
+        ) : null}
       </div>
     </>
   );
